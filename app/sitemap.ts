@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/films",
     "/music",
     "/tools",
-    "/coaching",
     "/consulting",
     "/contact",
   ];

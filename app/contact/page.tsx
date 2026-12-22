@@ -14,7 +14,7 @@ export default function ContactPage() {
   );
 }
 
-const REASONS = ["GENERAL", "CONSULTING", "COLLABORATION", "PRESS"] as const;
+const REASONS = ["GENERAL", "OL MASTERY", "COACHING", "CONSULTING", "PRESS"] as const;
 
 function ContactInner() {
   const params = useSearchParams();
@@ -25,28 +25,16 @@ function ContactInner() {
       ? projectContext.toUpperCase()
       : "GENERAL";
   const [sent, setSent] = useState(false);
-  const [busy, setBusy] = useState(false);
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  // Opens the visitor's own email app with the message filled in, so nothing
+  // depends on a mail service being set up on the server.
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setBusy(true);
-    try {
-      const data = new FormData(e.currentTarget);
-      await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          message: data.get("message"),
-          reason: data.get("reason"),
-          context: projectContext,
-        }),
-      }).catch(() => {});
-      setSent(true);
-    } finally {
-      setBusy(false);
-    }
+    const data = new FormData(e.currentTarget);
+    const subject = `${data.get("reason")} from ${data.get("name")}`;
+    const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
+    window.location.href = `mailto:hello@nateisles.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSent(true);
   };
 
   return (
@@ -58,7 +46,7 @@ function ContactInner() {
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="font-display font-black text-bone text-6xl md:text-8xl tracking-[0.06em] text-center"
         >
-          WRITE ME
+          Write me
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
@@ -70,7 +58,7 @@ function ContactInner() {
           }}
           className="mt-6 text-bone/75 text-center text-base"
         >
-          For collaborations, custom work, press, or to talk about the line.
+          Questions about OL Mastery, coaching, press, or the line.
         </motion.p>
 
         <AnimatePresence mode="wait">
@@ -107,10 +95,9 @@ function ContactInner() {
               <div className="flex justify-center pt-4">
                 <button
                   type="submit"
-                  disabled={busy}
-                  className="text-ember text-sm tracking-[0.25em] hover:scale-110 transition-transform duration-500 disabled:opacity-50"
+                  className="bg-ember px-7 py-4 font-display text-xl font-bold leading-none text-obsidian hover:bg-ember-light"
                 >
-                  {busy ? "SENDING…" : "SEND →"}
+                  Open in my email
                 </button>
               </div>
             </motion.form>
@@ -134,9 +121,9 @@ function ContactInner() {
                 />
               </div>
               <p className="text-center font-display font-black text-bone text-2xl md:text-3xl tracking-[0.04em]">
-                Got it. I read every email.
-                <span className="block mt-3 text-ember text-base tracking-[0.3em]">
-                  — NATE.
+                Your email app should be open. Hit send there.
+                <span className="mt-3 block text-base text-ember">
+                  Nothing opened? Write to hello@nateisles.com.
                 </span>
               </p>
             </motion.div>
@@ -148,8 +135,8 @@ function ContactInner() {
             href="mailto:hello@nateisles.com"
             className="block border border-bone/10 hover:border-ember p-6 transition-colors duration-500 group"
           >
-            <p className="text-ember font-mono text-[10px] tracking-[0.3em] mb-3">
-              EMAIL DIRECT
+            <p className="text-ember font-mono text-sm mb-3">
+              Email me
             </p>
             <p className="font-display font-black text-bone text-lg tracking-[0.02em]">
               hello@nateisles.com
@@ -164,28 +151,28 @@ function ContactInner() {
             rel="noopener noreferrer"
             className="block border border-bone/10 hover:border-ember p-6 transition-colors duration-500 group"
           >
-            <p className="text-ember font-mono text-[10px] tracking-[0.3em] mb-3">
-              BOOK A CALL
+            <p className="text-ember font-mono text-sm mb-3">
+              Book a call
             </p>
             <p className="font-display font-black text-bone text-lg tracking-[0.02em]">
-              15 min on Cal.com →
+              15 min on Cal.com
             </p>
             <p className="mt-2 text-bone/60 text-xs">
-              For collabs, custom work, press.
+              For press and consulting.
             </p>
           </a>
         </div>
 
         <div className="mt-24 pt-16 border-t border-bone/5">
-          <p className="text-ember font-mono text-[10px] tracking-[0.3em] mb-6 text-center">
-            FREQUENT QUESTIONS
+          <p className="text-ember font-mono text-sm mb-6 text-center">
+            Common questions
           </p>
           <Faq />
         </div>
 
         <div className="mt-20 pt-12 border-t border-bone/5 text-center">
-          <p className="text-ember font-mono text-[10px] tracking-[0.3em] mb-6">
-            ELSEWHERE
+          <p className="text-ember font-mono text-sm mb-6">
+            Elsewhere
           </p>
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-3 max-w-2xl mx-auto">
             {socials.map((s) => (
@@ -194,7 +181,7 @@ function ContactInner() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] tracking-[0.22em] text-bone/60 hover:text-ember transition-colors duration-500"
+                className="text-sm text-bone/60 hover:text-ember transition-colors duration-500"
               >
                 {s.label}
               </a>
@@ -209,8 +196,8 @@ function ContactInner() {
 function ReasonField({ defaultValue }: { defaultValue: string }) {
   return (
     <div className="relative">
-      <label className="block text-bone/40 font-mono text-[10px] tracking-[0.25em] mb-3">
-        REASON FOR CONTACT
+      <label className="block text-steel font-mono text-sm mb-3">
+        Reason
       </label>
       <select
         name="reason"
