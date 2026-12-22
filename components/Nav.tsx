@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { SKOOL } from "@/components/lessons";
 
 const links = [
-  { href: "/films", label: "FILMS" },
-  { href: "/music", label: "MUSIC" },
-  { href: "/tools", label: "TOOLS" },
-  { href: "/coaching", label: "COACHING" },
-  { href: "/consulting", label: "CONSULTING" },
-  { href: "/contact", label: "CONTACT" },
+  { href: "/#lessons", label: "Lessons" },
+  { href: "/#watch", label: "Watch" },
+  { href: "/#about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: SKOOL, label: "Join OL Mastery" },
 ];
 
 export default function Nav() {
@@ -33,7 +33,7 @@ export default function Nav() {
       <motion.header
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, delay: 1.5, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 1.2, delay: 0, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-700 ${
           scrolled
             ? "backdrop-blur-xl bg-obsidian/60 border-b border-bone/5"
@@ -43,9 +43,9 @@ export default function Nav() {
         <div className="flex items-center justify-between px-6 md:px-10 py-5">
           <Link
             href="/"
-            className="font-display font-black text-bone tracking-[0.18em] text-sm md:text-base"
+            className="font-display font-black text-bone text-2xl leading-none"
           >
-            NATE ISLES
+            Nate Isles
           </Link>
 
           <nav className="hidden md:flex items-center gap-7">
@@ -55,7 +55,7 @@ export default function Nav() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="relative text-[11px] tracking-[0.22em] text-bone/80 hover:text-bone transition-colors duration-500 group"
+                  className="relative text-base font-medium text-bone/85 hover:text-bone transition-colors duration-500 group"
                 >
                   {l.label}
                   <span
@@ -70,10 +70,10 @@ export default function Nav() {
 
           <button
             onClick={() => setOpen(true)}
-            className="md:hidden text-bone text-xs tracking-[0.22em]"
+            className="md:hidden text-bone text-base"
             aria-label="Open menu"
           >
-            MENU
+            Menu
           </button>
         </div>
       </motion.header>
@@ -89,10 +89,10 @@ export default function Nav() {
           >
             <button
               onClick={() => setOpen(false)}
-              className="absolute top-6 right-6 text-bone text-xs tracking-[0.22em]"
+              className="absolute top-6 right-6 text-bone text-base"
               aria-label="Close menu"
             >
-              CLOSE
+              Close
             </button>
             <nav className="flex flex-col items-center gap-8">
               {links.map((l, i) => (
@@ -108,7 +108,8 @@ export default function Nav() {
                 >
                   <Link
                     href={l.href}
-                    className="font-display font-black text-bone text-3xl tracking-[0.18em]"
+                    onClick={() => setOpen(false)}
+                    className="font-display font-black text-bone text-4xl"
                   >
                     {l.label}
                   </Link>

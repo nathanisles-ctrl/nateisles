@@ -1,4 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;800;900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap");
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url("/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url("/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url("/fonts/barlow-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url("/fonts/barlow-latin-500-normal.woff2") format("woff2");}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url("/fonts/barlow-latin-600-normal.woff2") format("woff2");}
 
 @tailwind base;
 @tailwind components;
@@ -6,11 +10,11 @@
 
 :root {
   --obsidian: #0a0a0a;
-  --bone: #e8e4da;
-  --ember: #c9a961;
-  --ember-light: #d4b373;
-  --ember-deep: #8b6f30;
-  --storm: #2a3942;
+  --bone: #ecedf0;
+  --ember: #ac74f0;
+  --ember-light: #c39af6;
+  --ember-deep: #5e3a94;
+  --storm: #3a3e47;
 }
 
 * {
@@ -21,7 +25,7 @@ html,
 body {
   background-color: var(--obsidian);
   color: var(--bone);
-  font-family: "Inter", sans-serif;
+  font-family: "Barlow", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
@@ -134,14 +138,35 @@ body {
 
 input,
 textarea {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Barlow", Arial, sans-serif;
 }
 
 input::placeholder,
 textarea::placeholder {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Barlow", Arial, sans-serif;
   color: rgba(232, 228, 218, 0.4);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   font-size: 0.75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }

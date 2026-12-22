@@ -6,14 +6,16 @@ import CustomCursor from "@/components/CustomCursor";
 import PageTransition from "@/components/PageTransition";
 
 export const metadata: Metadata = {
-  title: "NATE ISLES — Football × AI",
+  metadataBase: new URL("https://www.nateisles.com"),
+  title: "Nate Isles | OL Mastery, the college-to-pro playbook for offensive linemen",
   description:
-    "Former NFL, CFL and Arena offensive lineman building with AI. OL Mastery coaching, AI films, music and tools.",
+    "Offensive line coaching from Nate Isles, six pro seasons in the NFL, CFL and AFL. Pass sets, playbooks, film study, camp and the business side. $5 a month.",
   openGraph: {
-    title: "NATE ISLES",
-    description: "Football × AI. Ex-pro lineman building with AI.",
+    title: "What coaches forget to teach.",
+    description: "OL Mastery: the college-to-pro playbook for offensive linemen, from Nate Isles.",
     type: "website",
   },
+  twitter: { card: "summary_large_image", site: "@nateisles" },
 };
 
 export default function RootLayout({

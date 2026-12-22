@@ -5,28 +5,20 @@ import { AnimatePresence, motion } from "framer-motion";
 
 const faqs: { q: string; a: string }[] = [
   {
-    q: "How long until you reply?",
-    a: "Within 48 hours, often same-day. I read every email myself. If you don't hear back, your message landed in spam — DM me on any of the social links in the footer.",
+    q: "Who is OL Mastery for?",
+    a: "College linemen trying to go pro, rookies and early pros. High school linemen can use a lot of it too, especially the technique and body lessons.",
   },
   {
-    q: "What kinds of projects do you take?",
-    a: "AI cinema commissions, custom creative-tech tools, music collaborations, and select coaching consults. I take a small number per quarter so each gets real attention.",
+    q: "What do I get for $5 a month?",
+    a: "Every lesson as it goes up, Film Review where I look at your reps, and the community. Lesson 2.1 is live now and the rest are in production.",
   },
   {
-    q: "Do you do speaking or press?",
-    a: "Yes — for the right outlet. Use the booking link to grab 15 minutes if you want to pitch a feature, podcast, or panel.",
+    q: "Will you look at my film?",
+    a: "Yes, inside OL Mastery. Post three to five reps in Film Review. I don't break down film over email.",
   },
   {
-    q: "Can you build something for my brand?",
-    a: "Sometimes. I take a couple custom AI tooling and creative-tech projects per quarter. Pitch the problem first, not the deliverable.",
-  },
-  {
-    q: "Are you on Discord / Telegram / WhatsApp?",
-    a: "No private DMs outside the platforms in the footer. Email or Cal.com is the fastest path.",
-  },
-  {
-    q: "Will I get added to a newsletter?",
-    a: "Only if you sign up for one — coaching list on the Coaching page, music drops on Music. The contact form is one-to-one.",
+    q: "Do you still take consulting work?",
+    a: "Yes. The Consulting page is linked at the bottom of the site. Email me with the problem you want solved.",
   },
 ];
 

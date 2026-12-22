@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "WRITE ME — NATE ISLES",
+  title: "Contact | Nate Isles",
   description:
-    "For collaborations, custom work, press, or to talk about the line.",
+    "Questions about OL Mastery, coaching, press, or the line.",
 };
 
 export default function ContactLayout({
