@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Dossier | OL Mastery</title>
+<meta name="description" content="Your OL Mastery answers in one place, lesson by lesson.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url("/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url("/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url("/fonts/barlow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url("/fonts/barlow-latin-600-normal.woff2") format("woff2")}
+:root{--bg:#0a0a0a;--sheet:#17181c;--field:#22242a;--line:#3a3e47;--text:#ecedf0;--dim:#a9aeb8;--pur:#ac74f0;--deep:#5e3a94;--ink:#120a1c;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.45 Barlow,Arial,sans-serif;min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pur);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 14px}
+.who{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{font:700 34px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0}
+.count{font:600 20px/1 "Barlow Condensed",sans-serif;color:var(--dim);white-space:nowrap}
+.count b{color:var(--pur);font-weight:700}
+/* folder tabs: one per lesson, filled when done */
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px 18px 0;margin:0 -18px;scrollbar-width:none;scroll-padding:0 40px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-width:50px;height:46px;border:0;border-radius:9px 9px 0 0;background:#101114;color:var(--dim);font:600 19px/1 "Barlow Condensed",sans-serif;padding:0 11px}
+.tab.done{background:var(--deep);color:#fff}
+.tab[aria-selected=true]{background:var(--sheet);color:var(--text);box-shadow:inset 0 3px 0 var(--pur)}
+.sheet{background:var(--sheet);margin:0 -18px;padding:24px 18px 28px;border-radius:0}
+@media(min-width:680px){.sheet{margin:0;padding:30px;border-radius:0 0 14px 14px}.tabs{margin:0;padding-inline:0}}
+h2{font:700 38px/1.02 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 4px;text-wrap:balance}
+.sheet:focus{outline:0}
+.task{color:var(--dim);margin:0 0 24px;max-width:52ch}
+.q{border:0;padding:0;margin:0 0 26px;min-width:0}
+.q>legend,.q>label{display:block;font-weight:600;font-size:20px;line-height:1.3;margin:0 0 10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:52px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--field);font-weight:600;font-size:18px}
+.chip[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:var(--ink)}
+input[type=text],textarea{width:100%;background:var(--field);border:2px solid var(--line);border-radius:10px;padding:14px 15px;font-size:18px}
+input[type=text]{min-height:54px}
+textarea{min-height:92px;resize:none;display:block;field-sizing:content}
+input:focus,textarea:focus{outline:0;border-color:var(--pur)}
+::placeholder{color:#7f8590}
+.note{background:#101114;border-radius:10px;padding:14px 16px;margin:0;color:var(--dim);font-size:17px}
+.bar{position:fixed;inset:auto 0 0 0;background:#0a0a0a;border-top:1px solid #26282e;padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:10px;align-items:center}
+.btn{min-height:56px;border-radius:11px;border:2px solid var(--line);background:transparent;padding:0 20px;font-weight:600;font-size:18px}
+.btn.go{flex:1;background:var(--pur);border-color:var(--pur);color:var(--ink)}
+.saved{font-size:15px;color:var(--dim);min-height:22px;margin:2px 0 0}
+.stack{display:grid;gap:10px;margin-top:22px}
+.rep{border-top:1px solid var(--line);padding:16px 0}
+.rep h3{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rep h3 button{font:600 16px Barlow,Arial;background:none;border:0;color:var(--pur);padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+dl{margin:0}dt{color:var(--dim);font-size:16px}dd{margin:0 0 10px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:#7f8590;font-weight:400}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:#111;font-weight:600;padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88vw;text-align:center}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{:root{--bg:#fff;--sheet:#fff;--text:#111;--dim:#555;--line:#bbb;--pur:#5e3a94;color-scheme:light}.bar,.tabs,.stack,.rep h3 button,.toast{display:none!important}body{padding:0;font-size:13px}.rep{break-inside:avoid;padding:8px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="who"><h1 id="ttl">My Dossier</h1><div class="count" id="count"></div></div><p class="saved" id="saved" role="status"></p></header>
+  <nav class="tabs" id="tabs" aria-label="Lessons"></nav>
+  <main class="sheet" id="sheet" tabindex="-1"></main>
+</div>
+<div class="bar"><div class="wrap" id="bar"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+// c = tap one, m = tap more than one, t = one line, l = a few lines
+const YN=['Yes','No'],GSB=['Good','Sore','Building'];
+const L=[
+['me','You','Who this dossier is on.',[['t','Name'],['c','Position',['Tackle','Guard','Center','More than one']],['t','School or team']]],
+['1.1','How evaluators watch your tape','Watch your last game. First quarter only your feet, second quarter only your hands.',[['c','Which one are you worst at?',['Feet','Hands','Hips','Anchor']],['l','What did your worst rep show you?']],'Got the clip? Post it in Film Review.'],
+['1.2','Pro day and combine prep','Film 10 kick slides and only look at your depth.',[['t','Pro day date, or where you are right now'],['c','Was rep 10 in the same spot as rep 1?',YN],['c','Which rep drifted first?',['1','2','3','4','5','6','7','8','9','10','None']]],'Post three of those reps in Film Review.'],
+['1.3','Your scheme fit','Answer the first one before you watch the lesson.',[['c','Before the lesson, you think you are',['Zone','Power','Pass pro']],['c','After watching your tape, you are',['Zone','Power','Pass pro']],['l','What changed your mind?']]],
+['1.4','Your training week','Give every day a job. Name the trait each one builds.',[['t','Lower day 1'],['t','Lower day 2'],['t','Upper day'],['t','Movement day 1'],['t','Movement day 2'],['t','Mobility day'],['t','Rest day']]],
+['2.1','Learning a new playbook','Use the system you’re in now.',[['l','Your core protections'],['l','Your run families']]],
+['2.2','Pass set and hands','Be honest. This is what they’ll aim at.',[['t','Your best trait, one word'],['l','What could a rusher take from it?']],'Post one pass set rep in Film Review, good or bad.'],
+['2.3','The roster bubble','Go back through your last week of practice.',[['c','Which signal can’t you read?',['My reps','My periods','My coaching']],['l','Where are you right now?']]],
+['2.4','Recovery','How it is right now, not how you want it to look. Only share what you’re comfortable with.',[['l','Your sleep routine'],['l','Your hydration routine']]],
+['3.1','Film study','Grade one full game: won, lost or neutral.',[['c','Which bucket is fullest?',['Footwork','Hands','Eyes','Physical']],['l','What are you fixing first?']]],
+['3.2','Stunts and eyes','Pull one rep where a stunt got home on you.',[['c','Did somebody call it out?',['Somebody said it','Nobody said it']],['l','What should the call have been?']]],
+['3.3','Getting cut','Yours, not somebody else’s.',[['l','The one thing you already know you need to fix']]],
+['3.4','Agents','Three lines: where you’re training, your weight, anything that changed.',[['c','Did you send the text?',YN]]],
+['4.1','Body check','Building means it gets a little worse every week. Only share what you’re comfortable with.',[['c','Knees',GSB],['c','Shoulders',GSB],['c','Back',GSB],['l','What are you doing about it this week?']],'If you picked Building on anything, go see your trainer or doctor.'],
+['4.2','Being a vet','Give that man his flowers.',[['t','The vet who did it for you'],['l','The one thing he did'],['t','If you’re the vet now, who are you going to get?']]],
+['4.3','Second contract','Played in a real game. Not could play.',[['m','Spots you’ve played',['Left tackle','Left guard','Center','Right guard','Right tackle']]]],
+['B.1','Stance test','Pad level down, base wide, back flat. Hold it.',[['c','Can you hold your stance clean?',YN],['c','So yours is a',['Habit','Mobility problem']]],'Film your stance and post it in the Community tab.'],
+['B.2','Your weakest job','Four jobs in a block. Pick your worst.',[['c','Your worst job',['Anchor','Punch','Mirror','Pull']],['t','The one exercise you’re adding this week']]],
+['B.3','Off-season nutrition','When life gets busy.',[['c','What breaks first?',['Protein','Carbs','Water','Timing','Fun food']],['l','What’s your plan for it?']]],
+['B.4','Your travel bag','Three things you like to travel.',[['t','Item 1'],['t','Item 2'],['t','Item 3']]]
+];
+const KEY='olm-dossier-v1',$=id=>document.getElementById(id);let D={},cur=0,can=true;
+try{D=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){can=false}
+const val=(i,k)=>(D[L[i][0]]||[])[k]||'';
+const filled=i=>L[i][3].filter((q,k)=>String(val(i,k)).trim()).length;
+const need=i=>L[i][0]==='4.2'?2:L[i][3].length,done=i=>filled(i)>=need(i);
+const total=()=>L.slice(1).filter((_,i)=>done(i+1)).length;
+let sv;function set(i,k,v){const id=L[i][0];(D[id]=D[id]||[])[k]=v;try{localStorage.setItem(KEY,JSON.stringify(D));can=true}catch(e){can=false}head();
+  $('saved').textContent=can?'Saved':'This browser is blocking saves. Copy your answers before you leave.';clearTimeout(sv);if(can)sv=setTimeout(()=>$('saved').textContent='',1400)}
+function el(t,a={},...c){const e=document.createElement(t);for(const k in a)k.startsWith('on')?e.addEventListener(k.slice(2),a[k]):a[k]!=null&&e.setAttribute(k,a[k]);e.append(...c);return e}
+function head(){const n=String(val(0,0)).trim();$('ttl').textContent=n?n+'’s Dossier':'My Dossier';$('count').replaceChildren(el('b',{},String(total())),' of 19');
+  [...$('tabs').children].forEach((b,i)=>{b.classList.toggle('done',i<L.length&&done(i));b.setAttribute('aria-selected',i===cur)})}
+function tabs(){$('tabs').replaceChildren(...L.map((x,i)=>el('button',{class:'tab',type:'button',role:'tab','aria-label':i?'Lesson '+x[0]+', '+x[1]:'About you',onclick:()=>go(i)},i?x[0]:'You')),el('button',{class:'tab',type:'button',role:'tab',onclick:()=>go(L.length)},'All'))}
+function field(i,q,k){const [t,lab,opt]=q,id='q'+i+'_'+k,v=val(i,k);
+  if(t==='c'||t==='m'){const box=el('div',{class:'chips'}),on=()=>t==='m'?String(val(i,k)).split(', ').filter(Boolean):[val(i,k)];
+    opt.forEach(o=>box.append(el('button',{class:'chip',type:'button','aria-pressed':on().includes(o),onclick:()=>{let n;if(t==='m'){const s=on();n=opt.filter(z=>z===o?!s.includes(z):s.includes(z)).join(', ')}else n=val(i,k)===o?'':o;set(i,k,n);[...box.children].forEach(b=>b.setAttribute('aria-pressed',on().includes(b.textContent)))}},o)));
+    return el('fieldset',{class:'q'},el('legend',{},lab),box)}
+  const e=t==='l'?el('textarea',{id,rows:3}):el('input',{id,type:'text',autocomplete:lab==='Name'?'name':'off'});e.value=v;
+  const g=()=>{if(t==='l'){e.style.height='auto';e.style.height=e.scrollHeight+4+'px'}};e.addEventListener('input',()=>{set(i,k,e.value);g()});setTimeout(g);
+  return el('div',{class:'q'},el('label',{for:id},lab),e)}
+function lesson(i){const x=L[i];$('sheet').replaceChildren(el('h2',{},i?x[0]+'  '+x[1]:x[1]),el('p',{class:'task'},x[2]),...x[3].map((q,k)=>field(i,q,k)),...(x[4]?[el('p',{class:'note'},x[4])]:[]));
+  const nxt=i<L.length-1?'Next: '+L[i+1][0]:'See the whole thing';
+  $('bar').replaceChildren(...(i?[el('button',{class:'btn',type:'button',onclick:()=>go(i-1)},'Back')]:[]),el('button',{class:'btn go',type:'button',onclick:()=>go(i+1)},nxt))}
+function text(){let o=[(String(val(0,0)).trim()||'MY')+(val(0,0)?'’S':'')+' DOSSIER',[val(0,1),val(0,2)].filter(Boolean).join(', '),total()+' of 19 lessons done'].filter(Boolean).join('\n').replace(/^.*/,s=>s.toUpperCase());
+  L.slice(1).forEach((x,j)=>{const i=j+1;if(!filled(i))return;o+='\n\n'+x[0]+' '+x[1].toUpperCase();x[3].forEach((q,k)=>{const v=String(val(i,k)).trim();if(v)o+='\n'+q[1]+(/[?]$/.test(q[1])?' ':': ')+v})});return o+'\n\nTrench Family, stay square.'}
+async function copy(){const s=text();try{await navigator.clipboard.writeText(s)}catch(e){const t=el('textarea',{});t.value=s;document.body.append(t);t.select();document.execCommand('copy');t.remove()}toast('Copied. Paste it in your Skool post.')}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t.z);t.z=setTimeout(()=>t.classList.remove('on'),2800)}
+function save(){const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'})),download:'my-dossier.json'});a.click();toast('Saved. Open that file on your other phone or computer.')}
+function load(){const f=el('input',{type:'file',accept:'.json,application/json'});f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());if(typeof d!=='object'||!d||Array.isArray(d))throw 0;
+    const c={};L.forEach(x=>{if(Array.isArray(d[x[0]]))c[x[0]]=x[3].map((_,k)=>typeof d[x[0]][k]==='string'?d[x[0]][k].slice(0,4000):'')});if(!Object.keys(c).length)throw 0;D=c;localStorage.setItem(KEY,JSON.stringify(D));go(L.length);toast('Your dossier is loaded.')}catch(e){toast('That file isn’t a dossier. Pick the my-dossier file you saved.')}};f.click()}
+function all(){const n=total();$('sheet').replaceChildren(el('h2',{},n===19?'Complete':n+' of 19 done'),el('p',{class:'task'},n===19?'That’s a full scouting report on you, written by you.':'Tap Edit on anything that’s missing.'),
+  ...L.map((x,i)=>el('section',{class:'rep'},el('h3',{},el('span',{},(i?x[0]+'  ':'')+x[1]),el('button',{type:'button','aria-label':'Edit '+x[1],onclick:()=>go(i)},'Edit')),el('dl',{},...x[3].flatMap((q,k)=>{const v=String(val(i,k)).trim();return[el('dt',{},q[1]),el('dd',{class:v?null:'empty'},v||'Not answered yet')]})))),
+  el('div',{class:'stack'},el('button',{class:'btn',type:'button',onclick:()=>{copy();open('https://www.skool.com/ol-mastery-7183','_blank','noopener')}},'Copy and open the Skool group'),el('button',{class:'btn',type:'button',onclick:()=>print()},'Print or save as PDF'),el('button',{class:'btn',type:'button',onclick:save},'Save a copy for another device'),el('button',{class:'btn',type:'button',onclick:load},'Open a saved copy')),
+  el('p',{class:'note',style:'margin-top:22px'},'Your answers stay on this device until you copy them. The whole group can read your Skool post, so delete anything private before you post it.'));
+  $('bar').replaceChildren(el('button',{class:'btn',type:'button',onclick:()=>go(L.length-1)},'Back'),el('button',{class:'btn go',type:'button',onclick:copy},'Copy for Skool'))}
+function go(i,first){cur=Math.max(0,Math.min(L.length,i));cur===L.length?all():lesson(cur);head();const h='#'+(cur===L.length?'all':L[cur][0]);if(location.hash!==h)history.replaceState(null,'',h);
+  const T=$('tabs'),t=T.children[cur];T.scrollTo({left:t.getBoundingClientRect().left-T.getBoundingClientRect().left+T.scrollLeft-T.clientWidth/2+t.offsetWidth/2,behavior:first?'auto':'smooth'});scrollTo(0,0);if(!first)$('sheet').focus({preventScroll:true})}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(h==='all')return L.length;const i=L.findIndex(x=>x[0].toLowerCase()===h);return i>=0?i:Math.max(0,h?0:(L.findIndex((_,i)=>!done(i))+L.length+1)%(L.length+1))}
+tabs();go(fromHash(),true);addEventListener('hashchange',()=>go(fromHash()));
+</script>
+</body>
+</html>
