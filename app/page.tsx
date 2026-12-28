@@ -1,5 +1,5 @@
 import TheLine from "@/components/TheLine";
-import { PRICE, SKOOL, totalLessons } from "@/components/lessons";
+import { YOUTUBE, totalLessons } from "@/components/lessons";
 
 const stops = [
   { img: "/ol/seattle.jpg", alt: "Nate Isles in his Seattle Seahawks helmet and number 69 jersey", team: "Seattle Seahawks", when: "2014, NFL", note: "Undrafted, no agent. Practice squad, and a trip to the Super Bowl." },
@@ -24,8 +24,8 @@ export default function Home() {
             played six pro seasons in the NFL, CFL and AFL.
           </p>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a href={SKOOL} target="_blank" rel="noopener noreferrer" className={join}>
-              Join for {PRICE}
+            <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className={join}>
+              Watch free on YouTube
             </a>
             <a href="#watch" className="text-lg font-semibold text-white underline underline-offset-[6px] hover:text-ember-light">
               Watch a sample
@@ -101,12 +101,12 @@ export default function Home() {
             Join the Trench Family.
           </h2>
           <ul className="mt-8 max-w-[42ch] space-y-3 text-lg text-bone">
-            <li>Every lesson as it goes up. Lesson 2.1 is live.</li>
-            <li>Film Review: post your reps and I&apos;ll tell you what I see.</li>
+            <li>Every lesson free on YouTube as it goes up. Lesson 2.1 is live.</li>
+            <li>Film Review: post your reps in the YouTube comments and I&apos;ll tell you what I see.</li>
             <li>Ask a Vet, for the questions you don&apos;t want to ask your coach.</li>
           </ul>
-          <a href={SKOOL} target="_blank" rel="noopener noreferrer" className={`${join} mt-10`}>
-            Join for {PRICE}
+          <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className={`${join} mt-10`}>
+            Watch free on YouTube
           </a>
           <p className="mt-10 font-display text-3xl font-semibold text-ember">Stay square, nobody gets there.</p>
         </div>
