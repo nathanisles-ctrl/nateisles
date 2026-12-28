@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { phases, SKOOL } from "@/components/lessons";
+import { phases, YOUTUBE } from "@/components/lessons";
 
 // Five phases, five linemen. Column edges of each man in /ol/line.jpg, in %.
 const EDGES = [0, 25, 42.5, 59, 77, 100];
@@ -91,7 +91,7 @@ export default function TheLine() {
               <div className="col-start-2 mt-2 md:col-start-3 md:mt-1">
                 {l.live ? (
                   <a
-                    href={SKOOL}
+                    href={YOUTUBE}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-ember underline underline-offset-4 hover:text-ember-light"

@@ -1,8 +1,8 @@
-// The whole course lives here. When a lesson goes up on Skool,
+// The whole course lives here. When a lesson goes up on YouTube,
 // add `live: true` to it and the site updates everywhere.
 
-export const SKOOL = "https://www.skool.com/ol-mastery-7183";
-export const PRICE = "$5 a month";
+export const YOUTUBE = "https://www.youtube.com/@nateisles";
+
 
 export type Lesson = { n: string; title: string; about: string; live?: boolean };
 export type Phase = { name: string; short: string; who: string; lessons: Lesson[] };

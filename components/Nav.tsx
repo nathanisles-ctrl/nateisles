@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SKOOL } from "@/components/lessons";
+import { YOUTUBE } from "@/components/lessons";
 
 const links = [
   { href: "/#lessons", label: "Lessons" },
   { href: "/#watch", label: "Watch" },
   { href: "/#about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: SKOOL, label: "Join OL Mastery" },
+  { href: YOUTUBE, label: "Watch on YouTube" },
 ];
 
 export default function Nav() {

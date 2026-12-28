@@ -9,12 +9,12 @@ const faqs: { q: string; a: string }[] = [
     a: "College linemen trying to go pro, rookies and early pros. High school linemen can use a lot of it too, especially the technique and body lessons.",
   },
   {
-    q: "What do I get for $5 a month?",
-    a: "Every lesson as it goes up, Film Review where I look at your reps, and the community. Lesson 2.1 is live now and the rest are in production.",
+    q: "What does it cost?",
+    a: "Nothing. Every lesson goes up free on my YouTube channel as it's finished. Lesson 2.1 is live now and the rest are in production.",
   },
   {
     q: "Will you look at my film?",
-    a: "Yes, inside OL Mastery. Post three to five reps in Film Review. I don't break down film over email.",
+    a: "Yes. Post three to five reps in the comments on a lesson on YouTube. I don't break down film over email.",
   },
   {
     q: "Do you still take consulting work?",
